@@ -107,7 +107,7 @@ globalThis.ClassroomCore = (() => {
 
   function projectMemo(c,w){
     const supplied=[];
-    const saved=['ip','goal','initialTopic','first','firstLook','focus','proof','reader','topic','reason','scan','lane','peerFinding','readerEffect','voice','rule','opening','evidence','style','final','verdict','layout','sop','sopName','second','later','revise','newSop'];
+    const saved=['ip','goal','initialTopic','first','firstLook','focus','proof','reader','topic','reason','scan','lane','peerFinding','readerEffect','voice','rule','opening','evidence','voiceLine','style','final','verdict','layout','sop','sopName','second','later','revise','newSop'];
     for(const k of saved){
       const v=cleanInput(w.fields[k]); if(!v)continue;
       supplied.push(`## ${c.fields[k][0]}\n\n${v.split(/\r?\n/).map(l=>'    '+l).join('\n')}`);

@@ -134,3 +134,20 @@ test('部署目录只包含网页资源',()=>{
   assert.ok(existsSync(join(root,config.outputDirectory,'index.html')));
   assert.ok(!existsSync(join(root,config.outputDirectory,'scripts/publish-github.sh')));
 });
+
+test('可选原话随成稿、复核与交接保留，旧项目没有原话也能继续',()=>{
+  const w = C.fresh(ip,'own');
+  const write = byId('write');
+  assert.ok(byId('evidence').outputs.includes('voiceLine'));
+  delete w.fields.voiceLine;
+  for (const part of [write,write.check]) {
+    assert.match(C.prompt(ip,'own',w,part),/没有指定原话/);
+  }
+  w.fields.voiceLine = '先让我看看你上回做的那一份。';
+  const restored = C.restore(ip,C.backup(ip,'own',w)).work;
+  for (const part of [write,write.check]) {
+    assert.ok(C.prompt(ip,'own',restored,part).includes(w.fields.voiceLine));
+  }
+  assert.ok(C.projectMemo(ip,restored).includes(w.fields.voiceLine));
+  assert.ok(C.markdown(ip,'own',restored).includes(w.fields.voiceLine));
+});
