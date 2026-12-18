@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f8fd">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="杏仁课堂 · 跟随练习步骤，复制提示词，记录自己的判断。">
+  <title>杏仁课堂 · 提示词工作台</title>
+  <link rel="icon" href="assets/logo.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topin">
+      <div class="logo">
+        <img src="assets/logo.svg" alt="" width="35" height="35">
+        杏仁课堂
+        <span class="tutor" id="author"></span>
+      </div>
+      <div class="flex">
+        <button id="courses" class="navbtn" data-act="courses" hidden>切换课程</button>
+        <button class="navbtn" data-act="guide"><i data-icon="help"></i><span><span class="long">使用</span>指南</span></button>
+        <button class="border" data-act="records"><i data-icon="book"></i><span><span class="long">随堂</span>笔记</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><b id="lesson"></b>提示词工作台</div>
+        <h1 id="course-title"></h1>
+        <div class="hero-tools">
+          <div class="switch" role="group" aria-label="选择项目">
+            <button data-act="demo" id="btnDemo"><i data-icon="cam"></i><span id="demo-label"></span></button>
+            <button data-act="own" id="btnOwn"><i data-icon="user"></i>我的项目</button>
+          </div>
+          <button class="wide" data-act="project"><i data-icon="pen"></i>项目设置</button>
+        </div>
+      </div>
+      <img class="art" id="art" alt="" hidden>
+    </section>
+    <div class="mobile">
+      <button data-act="directory"><i data-icon="list"></i>练习目录</button>
+      <span id="mobtext"></span>
+      <div class="progress"><i id="mobprogress"></i></div>
+    </div>
+    <div class="layout">
+      <aside class="panel">
+        <div class="navpad">
+          <div class="row navhead">练习目录<span id="count"></span></div>
+          <div class="progress"><i id="progress"></i></div>
+        </div>
+        <nav id="nav" class="steps" aria-label="练习目录"></nav>
+        <div class="asideInfo" id="status"></div>
+      </aside>
+      <article class="panel" id="work"></article>
+    </div>
+    <p class="btm" id="foot"></p>
+  </main>
+  <dialog id="dial" aria-labelledby="dheading">
+    <div class="dtop row">
+      <h2 id="dheading"></h2>
+      <button data-act="close" aria-label="关闭"><i data-icon="close"></i></button>
+    </div>
+    <div class="dbody" id="dbody"></div>
+    <div id="dbottom" class="dbottom"></div>
+  </dialog>
+  <input type="file" id="restore" accept=".json" hidden>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>请在启用 JavaScript 的浏览器中打开本页使用练习功能。</noscript>
+  <script src="assets/core.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="courses/ip-operations.js"></script>
+  <!-- 新课程入口 -->
+  <script src="assets/app.js"></script>
+</body>
+</html>
