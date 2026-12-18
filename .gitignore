@@ -1,0 +1,10 @@
+.DS_Store
+.vercel/
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.log
+*.backup.json
+*.zip
