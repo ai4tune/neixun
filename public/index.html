@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f5f8fd">
   <meta name="robots" content="noindex,nofollow">
   <meta name="description" content="杏仁课堂 · 跟随练习步骤，复制提示词，记录自己的判断。">
-  <title>杏仁课堂 · 提示词工作台</title>
+  <title>杏仁课堂 · WorkBuddy 随堂练习</title>
   <link rel="icon" href="assets/logo.svg">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -20,6 +20,7 @@
       </div>
       <div class="flex">
         <button id="courses" class="navbtn" data-act="courses" hidden>切换课程</button>
+        <button class="navbtn reportbtn" data-act="share" id="shareStep" hidden><i data-icon="link"></i>复制步骤链接</button>
         <button class="navbtn" data-act="guide"><i data-icon="help"></i><span><span class="long">使用</span>指南</span></button>
         <button class="border" data-act="records"><i data-icon="book"></i><span><span class="long">随堂</span>笔记</span></button>
       </div>
@@ -28,14 +29,11 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow"><b id="lesson"></b>提示词工作台</div>
+        <div class="eyebrow"><b id="lesson"></b>WorkBuddy 随堂练习</div>
         <h1 id="course-title"></h1>
         <div class="hero-tools">
-          <div class="switch" role="group" aria-label="选择项目">
-            <button data-act="demo" id="btnDemo"><i data-icon="cam"></i><span id="demo-label"></span></button>
-            <button data-act="own" id="btnOwn"><i data-icon="user"></i>我的项目</button>
-          </div>
-          <button class="wide" data-act="project"><i data-icon="pen"></i>项目设置</button>
+          <button class="myProject" data-act="project" title="查看或修改我的项目"><i data-icon="user"></i>我的项目</button>
+          <button class="wide" data-act="bridge"><i data-icon="book"></i>项目接续</button>
         </div>
       </div>
       <img class="art" id="art" alt="" hidden>
@@ -48,7 +46,7 @@
     <div class="layout">
       <aside class="panel">
         <div class="navpad">
-          <div class="row navhead">练习目录<span id="count"></span></div>
+          <div class="row navhead">基础练习<span id="count"></span></div>
           <div class="progress"><i id="progress"></i></div>
         </div>
         <nav id="nav" class="steps" aria-label="练习目录"></nav>

@@ -21,7 +21,7 @@ function load(dir) {
   return {C:page.ClassroomCore,courses:page.ClassroomCourses};
 }
 const {C,courses} = load(root);
-const ip = courses.find(c=>c.id==='ip-operations');
+const ip = courses.find(c=>c.id==='ip-class-03');
 const byId = id => ip.steps.find(s=>s.id===id);
 
 test('每门课的字段、提示词、资源和起点都有效',()=>{
@@ -32,36 +32,39 @@ test('每门课的字段、提示词、资源和起点都有效',()=>{
       for (const s of c.steps.filter(s=>s.prompt)) {
         const prompt = C.prompt(c,mode,work,s);
         assert.doesNotMatch(prompt,/\{\{|\}\}/);
-        assert.equal(prompt.startsWith('【课堂模拟】'),mode==='demo');
+        assert.doesNotMatch(prompt,/【课堂模拟/);
       }
     }
   }
   assert.throws(()=>C.validate([ip,ip]),/重复/);
 });
 
-test('第三课先自由试写，分享提示词时只包含当前项目的材料',()=>{
-  assert.equal(ip.steps[0].id,'draft');
-  assert.ok(!byId('draft').prompt);
-  const demo = C.fresh(ip,'demo'), own = C.fresh(ip,'own');
-  own.fields.ip = '我来做手工陶艺';
-  assert.equal(demo.fields.ip,ip.sample.ip);
-  const text = C.prompt(ip,'own',own,byId('find'));
-  assert.match(text,/手工陶艺/);
-  assert.match(text,/【填写目标读者】/);
-  assert.ok(!text.includes(ip.sample.ip));
+test('第三课从空白项目开始，样稿和第一轮调研只带入项目与目标',()=>{
+  assert.equal(ip.steps[0].id,'project');
+  assert.equal(ip.steps.filter(s=>!s.advanced).length,18);
+  const w = C.fresh(ip,'own');
+  assert.equal(Object.keys(w.fields).length,0);
+  Object.assign(w.fields,{ip:'我来做手工陶艺',goal:'寻找客户',idea:'此前的计划',firstLook:'初步印象'});
+  for(const id of ['draft','plan']) {
+    const text=C.prompt(ip,'own',w,byId(id));
+    assert.match(text,/手工陶艺/);
+    assert.match(text,/寻找客户/);
+    assert.doesNotMatch(text,/此前的计划|初步印象/);
+  }
 });
 
-test('独立分析之后才给 AI 看感受，提炼方法时只用指定笔记',()=>{
-  const w = C.fresh(ip,'demo');
-  w.fields.feeling = '我记得一句很特别的话';
+test('独立分析之后才给 AI 看感受，提炼方法时只用指定材料',()=>{
+  const w = C.fresh(ip,'own');
+  w.fields.feel = '我记得一句很特别的话';
   w.notes.read = '未经选择的观察';
-  w.notes.review = '同行角度的判断';
-  w.notes.compare = '读者自己的判断';
-  const text = id=>C.prompt(ip,'demo',w,byId(id));
-  assert.ok(!text('read').includes(w.fields.feeling));
-  assert.ok(text('compare').includes(w.fields.feeling));
-  assert.match(text('method'),/同行角度的判断\n读者自己的判断/);
-  assert.doesNotMatch(text('method'),/未经选择的观察/);
+  w.fields.peerFinding = '同行角度的判断';
+  w.fields.readerEffect = '期待的读者反应';
+  const text = step=>C.prompt(ip,'own',w,step);
+  assert.ok(!text(byId('read')).includes(w.fields.feel));
+  assert.ok(text(byId('read').mid).includes(w.fields.feel));
+  assert.match(text(byId('method')),/同行角度的判断/);
+  assert.match(text(byId('method')),/期待的读者反应/);
+  assert.doesNotMatch(text(byId('method')),/未经选择的观察/);
 });
 
 test('粘贴的网页片段、变量和特殊字符只作为文本',()=>{
@@ -76,7 +79,7 @@ test('粘贴的网页片段、变量和特殊字符只作为文本',()=>{
 
 test('备份和 Markdown 完整保留步骤、进度、资料与多行笔记',()=>{
   const w = C.fresh(ip,'own');
-  w.fields.old = '第一稿';
+  w.fields.first = '第一稿';
   w.step = 'review';
   w.done.find = true;
   w.notes.review = '第一行\n第二行';
@@ -85,7 +88,7 @@ test('备份和 Markdown 完整保留步骤、进度、资料与多行笔记',()
   assert.deepEqual(imported.work,w);
   const md = C.markdown(ip,'own',w);
   assert.match(md,/第一稿/);
-  assert.match(md,/寻找同行作品（已完成）/);
+  assert.match(md,/先搜，再看内容形式（已完成）/);
   assert.match(md,/第一行\n    第二行/);
 });
 
@@ -120,7 +123,7 @@ test('新增课程后保留旧课、禁止覆盖，离线版包含全部课程�
     if (i < scripts.length-1) script.runInContext(page);
   }
   assert.ok(scripts.at(-1)[1].includes('window.OfflineArt='));
-  assert.ok(scripts.at(-1)[1].includes('"camera.svg":"data:image/svg+xml;base64,'));
+  assert.ok(scripts.at(-1)[1].includes('"notes.svg":"data:image/svg+xml;base64,'));
   assert.equal(JSON.stringify(page.ClassroomCourses),JSON.stringify(added));
 });
 
