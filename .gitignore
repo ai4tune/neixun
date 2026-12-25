@@ -8,3 +8,6 @@ coverage/
 *.log
 *.backup.json
 *.zip
+
+!.env.example
+.live/

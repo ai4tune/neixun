@@ -1,0 +1,5 @@
+.live/
+.env*
+dist/
+*.backup.json
+*.patch
