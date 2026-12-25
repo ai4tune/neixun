@@ -1,5 +1,9 @@
 # 杏仁课堂　第三课　AI 驱动的 IP 运营实战
 
+## 实时课堂
+
+讲师台入口为 `/live/`。本机运行 `npm start` 后打开 `http://127.0.0.1:8787/live/`，讲师口令保存在 `.live/讲师口令.txt`。支持课程导入与删除、三端授课、下课后自动保存匿名汇总，以及仅讲师可见的历史记录。本地使用 SQLite，线上使用 PostgreSQL；部署、数据保留和隐私规则见 [LIVE.md](LIVE.md)。
+
 ## 部署
 
 本项目使用原生 HTML、CSS、JavaScript。Vercel 项目根目录为仓库根目录，框架选 Other，构建命令留空，输出目录为 public。部署时保留 public 下面的 assets 和 courses。页面通过外部脚本运行，符合随包配置中的脚本加载限制。离线单文件自带内嵌脚本，请保留在本地，不要用它覆盖 public/index.html。
