@@ -1,0 +1,35 @@
+{
+  "schema": "xingren.lesson/1",
+  "id": "rehearsal",
+  "version": "1.0",
+  "title": "把通知写清楚",
+  "goal": "能判断同事收到消息后是否知道下一步",
+  "pages": [
+    {
+      "id": "try",
+      "section": "统一练习",
+      "type": "practice",
+      "minutes": 3,
+      "activityId": "notice",
+      "screen": {
+        "title": "收到这条消息，你知道该做什么吗？",
+        "points": ["请大家尽快提交材料。", "谁来交、交什么、何时交、交给谁？"]
+      },
+      "teacher": {
+        "goal": "说出缺项",
+        "say": "先请一人复述自己会做什么。",
+        "stop": "只核对缺项，不扩展到其他写作工具。",
+        "next": "换一个收件人，还能看懂吗？"
+      },
+      "student": {
+        "task": "把通知改成能执行的一句话。",
+        "ai": "根据给定材料写一句通知。",
+        "decide": "核对四项是否准确。",
+        "prompt": "把通知写成一句话。销售组周五16点前把客户问题清单发到项目群。",
+        "hint": "先说谁来做。",
+        "check": "同事能准确复述四项。",
+        "form": "text"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {
+    "start": "node scripts/live.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}
